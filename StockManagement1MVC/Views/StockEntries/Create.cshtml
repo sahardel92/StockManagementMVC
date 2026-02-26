@@ -1,0 +1,48 @@
+﻿@model StockManagement1MVC.Models.StockEntry
+
+@{
+    ViewData["Title"] = "Ajouter une entrée de stock";
+}
+
+<h2>Ajouter une entrée de stock</h2>
+
+<form asp-action="Create" method="post">
+
+    <div class="form-group">
+        <label asp-for="EntryDate" class="control-label"></label>
+        <input asp-for="EntryDate" class="form-control" />
+        <span asp-validation-for="EntryDate" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="StockOperation" class="control-label">Opération</label>
+        <select asp-for="StockOperation"
+                class="form-control"
+                asp-items="ViewBag.StockOperations">
+        </select>
+        <span asp-validation-for="StockOperation" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Quantity" class="control-label">Quantité</label>
+        <input asp-for="Quantity" class="form-control" />
+        <span asp-validation-for="Quantity" class="text-danger"></span>
+    </div>
+
+    <input type="hidden" asp-for="ProductId" />
+
+    <br />
+    <button type="submit" class="btn btn-primary">Enregistrer</button>
+    <a class="btn btn-secondary"
+       asp-controller="Products"
+       asp-action="Details"
+       asp-route-id="@Model.ProductId">
+        Annuler
+    </a>
+</form>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

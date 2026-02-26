@@ -1,0 +1,90 @@
+﻿@using System.Linq
+@model StockManagement1MVC.Models.Product
+
+@{
+    ViewData["Title"] = "Détails du produit";
+}
+
+<h1>Détails</h1>
+<p style="color:red;font-weight:bold">DETAILS VUE MODIFIÉE ✅ 123</p>
+
+<div>
+    <h4>Produit</h4>
+    <hr />
+
+    <dl class="row">
+
+        <dt class="col-sm-2">
+            Nom
+        </dt>
+        <dd class="col-sm-10">
+            @Model.Name
+        </dd>
+
+        <dt class="col-sm-2">
+            Description
+        </dt>
+        <dd class="col-sm-10">
+            @Model.Description
+        </dd>
+
+        <dt class="col-sm-2">
+            Prix
+        </dt>
+        <dd class="col-sm-10">
+            @Model.CurrentPrice €
+        </dd>
+
+        <dt class="col-sm-2">
+            Stock actuel
+        </dt>
+        <dd class="col-sm-10">
+            @Model.CurrentStock
+        </dd>
+
+    </dl>
+</div>
+
+<hr />
+
+<h4>Historique des entrées de stock</h4>
+
+@if (Model.StockEntries != null && Model.StockEntries.Any())
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Date</th>
+                <th>Opération</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var entry in Model.StockEntries)
+            {
+                <tr>
+                    <td>@entry.EntryDate</td>
+                    <td>@entry.StockOperation</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <p>Aucune entrée de stock pour ce produit.</p>
+}
+
+<br />
+
+<a asp-controller="StockEntries"
+   asp-action="Create"
+   asp-route-productId="@Model.ProductId"
+   class="btn btn-primary">
+    Ajouter une entrée de stock
+</a>
+
+<br />
+<br />
+
+<a asp-action="Edit" asp-route-id="@Model.ProductId">Modifier</a> |
+<a asp-action="Index">Retour à la liste</a>
